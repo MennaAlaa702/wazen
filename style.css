@@ -1,0 +1,93 @@
+:root{--acc:#4f46e5;--bg:#f5f6fa;--card:#fff;--ink:#171a2b;--muted:#5d6278;--line:#e3e5ee}
+.pri{--acc:#c2356b}.sec{--acc:#0f766e}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "Readex Pro",Tahoma,sans-serif}
+#view{max-width:920px;margin:auto;padding:24px 16px 100px}
+h1{font-size:1.7rem;margin:0 0 18px}h2{font-size:1.05rem;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;min-width:0}
+.narrow{max-width:440px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+button,input,select{font:inherit;color:inherit;width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:8px 12px;margin-bottom:8px}
+button{cursor:pointer}button:hover{border-color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.main,.main:hover{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.on{border-color:var(--acc);color:var(--acc);font-weight:600}
+.ghost{border:0;background:none;color:var(--muted)}
+label{display:block;text-align:start;font-weight:500}
+.muted,small{color:var(--muted)}.late{color:#c0262d}
+.auth{text-align:center;margin-top:4vh}.logo{font-size:2.6rem;font-weight:700;color:var(--acc)}
+.row{display:flex;gap:8px}
+ul{list-style:none;padding:0;margin:0 0 12px}
+li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+li div{flex:1;min-width:0;overflow-wrap:anywhere}li b,li small{display:block;font-weight:500}
+li .check{width:32px;min-height:32px;height:32px;padding:0;flex:none;margin:0;border:2px solid var(--acc);color:var(--acc)}
+li .ghost{width:36px;margin:0;flex:none}
+.done b{text-decoration:line-through;color:var(--muted)}.got b{color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px;text-align:center}
+.stats div{padding:14px 6px}.stats b{display:block;font-size:1.7rem;color:var(--acc)}
+.ring{width:190px;aspect-ratio:1;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:radial-gradient(closest-side,var(--card) 86%,transparent 87%),conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0)}
+.ring span{font-size:2.6rem;font-weight:600;direction:ltr}
+.chart{display:flex;gap:6px;text-align:center}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:150px}
+.chart i{background:var(--acc);border-radius:5px 5px 0 0;min-height:3px}.chart small{font-size:.7rem}
+progress{width:100%;accent-color:var(--acc)}
+.big{font-size:2.4rem;font-weight:600;text-align:center}
+.answer{background:var(--bg);border-radius:10px;padding:14px}
+nav{position:fixed;bottom:0;inset-inline:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav strong{display:none}
+nav button{border:0;margin:0;padding:6px 0;font-size:.7rem;color:var(--muted)}
+nav button.on{color:var(--acc)}
+nav svg{display:block;width:22px;height:22px;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:900px){
+nav{top:0;inset-inline-end:auto;width:220px;flex-direction:column;border:0;border-inline-end:1px solid var(--line);padding:20px 12px}
+nav strong{display:block;font-size:1.5rem;color:var(--acc);margin:0 12px 20px}
+nav button{display:flex;gap:12px;align-items:center;font-size:.95rem;padding:10px 12px}
+nav button.on{background:var(--bg)}nav svg{margin:0}
+body:has(nav:not([hidden])){padding-inline-start:220px}}
+/* ابتدائي: ألوان مرحة وأزرار مجسمة */
+body.pri{--acc:#d6336c;--bg:#d9f1ff;--card:#fff;--line:#bfe0f5;font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;font-size:18px;background:linear-gradient(#bfe6ff,#fff6d8) fixed}
+.pri .card,.pri .stats{border:3px solid #fff;border-radius:30px;box-shadow:0 7px 0 #9ccdea}
+.pri button:not(.ghost,.owl,.balloon){border-radius:22px;border-bottom-width:5px}
+/* إعدادي: فضاء */
+body.mid{--acc:#7c5cff;--bg:#0c0e2b;--card:#191c47;--ink:#f1f2ff;--muted:#b4b8e6;--line:#343878;font-family:Alexandria,Tahoma,sans-serif;background:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#9df,transparent),#0c0e2b;background-size:130px 130px,190px 190px}
+.mid h1,.mid .stats b,.mid nav strong,.mid .on,.mid nav button.on,.mid .got b{color:#5ee7ff}.mid .late{color:#ff9aa2}
+.mid .card{box-shadow:0 0 24px #7c5cff33}
+/* ثانوي: هادئ ومركز */
+body.sec{--acc:#0b6e63;--bg:#f4f6f4;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif}
+.sec .card,.sec .stats,.sec button,.sec input{border-radius:4px}.sec .card{border-top:4px solid var(--acc)}
+.center{text-align:center}
+.hero{display:flex;align-items:center;gap:12px}.hero .owl{width:120px;flex:none;border:0;background:none;padding:0;animation:bob 2.4s ease-in-out infinite}
+.hero .owl:active{transform:scale(.85) rotate(-8deg)}.eyes{animation:look 4s infinite}
+.bubble{background:#fff;border:3px solid #f2b92c;border-radius:24px;padding:10px 16px;font-weight:700}
+.garden{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:2rem;background:linear-gradient(transparent 40%,#c7eaa8);border-radius:18px;padding:8px}
+.garden span{opacity:.45}.garden .grown{opacity:1;animation:bob 3s ease-in-out infinite}
+.space{position:relative;padding-top:44px}.rocket{position:absolute;top:2px;font-size:2rem;rotate:45deg;transition:left 1s;animation:bob 2s ease-in-out infinite}
+.planets{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.planets button{font-size:.7rem;padding:6px 0}
+.planets i{display:block;width:30px;height:30px;margin:auto;border-radius:50%;box-shadow:inset -7px -5px #0005}
+.p0{background:#d7d9e0}.p1{background:#ef6a45}.p2{background:#e0a96d}.p3{background:#f4d35e;outline:2px solid #c9a227;outline-offset:2px}.p4{background:#4d7cfe}
+.count{display:flex;align-items:center;gap:18px}.count>b{font-size:4.5rem;line-height:1.1;color:var(--acc)}
+.balloons{display:flex;justify-content:space-around;padding:20px 0 40px}
+.balloons .balloon{width:84px;height:104px;border:0;border-radius:50%;color:#fff;font-size:1.8rem;font-weight:700;background:#e8436f;animation:bob 2s ease-in-out infinite;position:relative}
+.balloon:nth-child(2){background:#3b82f6!important;animation-delay:-.7s!important}.balloon:nth-child(3){background:#7c3aed!important;animation-delay:-1.3s!important}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;height:34px;border-left:2px solid #777}
+button.flash{min-height:190px;font-size:1.3rem;border:2px solid var(--acc);animation:turn .35s}.flash small{display:block}.flash.back{animation-name:turn2;background:#e2f2ef}
+.choice{text-align:center;padding:24px 12px}.choice span{display:block;font-size:4rem}.choice b,.choice small{display:block}.choice:hover{transform:translateY(-6px)}
+button{transition:transform .15s}button:active{transform:scale(.96)}
+.fall{position:fixed;top:-40px;font-size:1.7rem;pointer-events:none;z-index:20;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}@keyframes bob{50%{translate:0 -9px}}@keyframes look{45%,60%{transform:translateX(4px)}}
+@keyframes turn{from{transform:rotateY(90deg)}}@keyframes turn2{from{transform:rotateY(-90deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fall{display:none}}
+.face{display:block;width:74px;margin:0 auto 10px}.goal{font-weight:600}
+.wrap{flex-wrap:wrap}.wrap button{width:auto;flex:1}
+.res{border-bottom:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}.res b,.res small{display:block}.res p{margin:4px 0}.res a{color:var(--acc);font-weight:600}.res .ghost{width:auto;margin-inline-start:12px}
+.mid .res a{color:#5ee7ff}input[type=range]{accent-color:var(--acc)}
+@media(max-width:420px){nav button{font-size:.6rem}}
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:8px 0}
+.subject{display:flex;flex-direction:column;text-align:center;border:1px solid var(--line);border-radius:14px;padding:12px 8px}
+.subject span{font-size:2.2rem}.subject div{display:flex;flex-direction:column;gap:4px;margin:8px 0}.subject a{color:var(--acc);font-weight:600}.subject button{margin:auto 0 0;font-size:.85rem}
+.mid .card a{color:#5ee7ff}
+.yeartag{margin:-10px 0 16px;color:var(--muted);font-weight:600}
+.years{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));max-width:520px;margin:auto}.years span{font-size:3rem;color:var(--acc);font-weight:700}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:6px;margin-top:10px}.lessons button{margin:0;padding:6px 2px;font-size:.85rem}
+.lessons .got{border-color:var(--acc);color:var(--acc)}.mid .lessons .got{color:#5ee7ff}button:disabled{opacity:.45;cursor:not-allowed}
+fieldset{border:1px solid var(--line);border-radius:10px;margin:0 0 10px}.passed{color:var(--acc);font-weight:700}
+.subject button{margin-top:4px}.subject button:first-of-type{margin-top:auto}

@@ -1,0 +1,35 @@
+// المكتبة، التقييم، التحديات، المساعد الكتابي، التقرير، الهدف، وشخصية التركيز
+const TYPES=()=>({subject:L("مادة","Subject"),note:L("شرح","Explanation"),video:L("فيديو","Video"),game:L("لعبة","Game")});
+let libType="all",asked="",reply="";
+const lib=()=>Array.isArray(S.lib)?S.lib:[];
+const val=id=>$(id).value.trim();
+const face=run=>`<svg class="face" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="66" r="42" fill="var(--acc)"/><circle cx="60" cy="70" r="30" fill="#fffdf7"/><path d="M22 38L60 18l38 20-38 14z" fill="#fbbf24"/><g fill="#0f172a"><circle cx="48" cy="64" r="5"/><circle cx="72" cy="64" r="5"/></g><path d="${run?"M46 82h28":"M46 76q14 14 28 0"}" stroke="#0f172a" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+const CH=()=>[["focus",L("خلّص جلسة تركيز النهارده","Finish a focus session today"),50,S.long],["high",L("خلّص مهمة أولويتها عالية","Finish a high-priority task"),40,S.hi],["lib",L("ضيف حاجة جديدة للمكتبة","Add something to your library"),30,S.added]];
+const AREAS=()=>[[L("بأجّل المهام","I put tasks off"),L("ابدأ بـ5 دقايق بس من أصغر مهمة.","Start with 5 minutes of the smallest task.")],[L("صعب أنظّم وقتي","I struggle to manage time"),L("اكتب لكل مهمة موعد تسليم.","Give every task a due date.")],[L("الموبايل بيشتتني","My phone distracts me"),L("سيب الموبايل بره الأوضة أثناء الجلسة.","Keep the phone outside during sessions.")],[L("صعب أركّز","I find it hard to focus"),L("جلسة 25 دقيقة وبعدها راحة 5.","25 minutes on, 5 minutes off.")],[L("المواد ضاغطة عليّا","My workload feels heavy"),L("قسّم الكبيرة لـ3 خطوات من صفحة المساعد.","Split big work into 3 steps in the helper.")]];
+views.library=()=>{const T=TYPES(),list=lib().filter(r=>libType=="all"||r.type==libType);
+return`<h1>${L("مكتبتي","My library")}</h1><div class="grid">`+card(L("إضافة جديدة","Add new"),`<select id="rtype" aria-label="${L("النوع","Type")}">${Object.entries(T).map(([k,n])=>`<option value="${k}">${n}</option>`).join("")}</select><input id="rtitle" maxlength="80" placeholder="${L("العنوان","Title")}"><input id="rsub" maxlength="30" placeholder="${L("المادة","Subject")}"><input id="rnote" maxlength="200" placeholder="${L("ملخص سريع","Short summary")}"><input id="rlink" type="url" dir="ltr" placeholder="https://">`+btn("addres",L("أضف للمكتبة","Add to library"),"","main"))+
+card("",`<div class="row wrap">${[["all",L("الكل","All")],...Object.entries(T)].map(([k,n])=>btn("libtype",n,k,libType==k?"on":"")).join("")}</div>`+(list.length?list.map(r=>{const i=lib().indexOf(r);return`<article class="res"><small>${T[r.type]||""} ${r.sub?"| "+esc(r.sub):""}</small><b>${esc(r.title)}</b><p>${esc(r.note||"")}</p>${/^https?:\/\//i.test(r.link)?`<a href="${esc(r.link)}" target="_blank" rel="noopener">${L("افتح الرابط","Open link")}</a>`:""}${btn("delres",L("حذف","Delete"),i,"ghost")}</article>`}).join(""):`<p class="muted">${L("لسه فاضية. ضيف مادة أو فيديو أو لعبة.","Empty. Add a subject, video or game.")}</p>`))+`</div>`};
+views.assess=()=>`<h1>${L("التقييم السلوكي","Behaviour check")}</h1>`+card("",`<p class="muted">${L("1 يعني نادرًا، و5 يعني دايمًا.","1 = rarely, 5 = always.")}</p>`+AREAS().map((a,i)=>`<label>${a[0]}<input type="range" id="a${i}" min="1" max="5" value="${+S.assess?.v[i]||3}"></label>`).join("")+btn("assess",L("اعرض توصياتي","Show my tips"),"","main"),"narrow");
+const home1=views.home,stats1=views.stats,help1=views.help,me1=views.me;
+views.home=()=>home1().replace('<div class="ring"',face(S.timer?.end)+'<div class="ring"').replace('<div class="stats">',(S.goal?`<p class="goal">🎯 ${esc(S.goal)}</p>`:"")+'<div class="stats">')+card(L("تحديات اليوم","Today's challenges"),`<ul>${CH().map(([,n,x,d])=>`<li class="${d==day()?"got":""}"><div><b>${d==day()?"✓ ":""}${n}</b></div><small>+${x}</small></li>`).join("")}</ul>`);
+views.stats=()=>{const week=[0,1,2,3,4,5,6].map(i=>S.focus[day(-i)]||0),done=S.tasks.filter(t=>t.done).length,a=S.assess;
+const tips=a?AREAS().map((x,i)=>[x,+a.v[i]||0]).sort((x,y)=>y[1]-x[1]).slice(0,3):[];
+return stats1()+`<div class="grid">`+card(L("تقرير الأسبوع","Weekly report"),`<ul>${[[L("دقائق التركيز","Focus minutes"),week.reduce((x,y)=>x+y,0)],[L("أيام ذاكرت فيها بتركيز","Days with focus"),week.filter(Boolean).length+"/7"],[L("جلسات مكتملة (الإجمالي)","Sessions completed (total)"),+S.sessions||0],[L("نسبة إنجاز المهام","Task completion"),(S.tasks.length?Math.round(done/S.tasks.length*100):0)+"%"]].map(([n,v])=>`<li><div>${n}</div><b>${v}</b></li>`).join("")}</ul>`)+
+card(L("توصياتك","Your tips"),(a?tips.map(([x,v])=>`<p><b>${x[0]} (${v}/5)</b><br>${x[1]}</p>`).join("")+`<small>${L("آخر تقييم","Last check")}: ${esc(a.date)}</small>`:`<p class="muted">${L("اعمل التقييم علشان تظهر توصيات على قدك.","Take the check to get your tips.")}</p>`)+btn("go",L("ابدأ التقييم","Take the check"),"assess","main"))+`</div>`};
+views.help=()=>help1()+card(L("اكتب سؤالك أو واجبك","Type a question or assignment"),`<input id="ask" maxlength="100" placeholder="${L("مثلًا: واجب الفيزياء","e.g. physics homework")}">`+btn("ask",L("إرسال","Send"),"","main")+(asked?`<p class="answer"><b>${esc(asked)}</b><br>${reply}</p>`+btn("split",L("قسّمها لـ3 مهام","Split into 3 tasks")):""),"narrow");
+views.me=()=>me1()+card(L("هدفي","My goal"),`<input id="goal" maxlength="100" value="${esc(S.goal||"")}" placeholder="${L("مثلًا: أنظم وقتي وأقلل الموبايل","e.g. less phone, more focus")}">`+btn("goal",L("احفظ الهدف","Save goal"),"","main"),"narrow");
+const toggle1=acts.toggle;
+Object.assign(acts,{
+toggle:n=>{const t=S.tasks[n],first=!t.done&&!t.paid;toggle1(n);if(first&&t.pri==2)S.hi=day()},
+libtype:k=>libType=k,
+addres:()=>{if(!val("#rtitle"))return alert(L("اكتب العنوان.","Enter a title."));const link=val("#rlink");if(link&&!/^https?:\/\//i.test(link))return alert(L("الرابط لازم يبدأ بـ https://","Link must start with https://"));S.lib=[{type:val("#rtype"),title:val("#rtitle"),sub:val("#rsub"),note:val("#rnote"),link},...lib()];S.added=day();libType="all"},
+delres:i=>{if(confirm(L("تحذف العنصر؟","Delete item?")))S.lib.splice(i,1)},
+assess:()=>{S.assess={v:[0,1,2,3,4].map(i=>+val("#a"+i)),date:day()};page="stats"},
+ask:()=>{asked=val("#ask");if(!asked)return;const hit=[[/أجل|أجّل|تأجيل|delay/i,0],[/وقت|مواعيد|time/i,1],[/موبايل|تليفون|phone/i,2],[/ركز|تركيز|focus/i,3],[/ضغط|كتير|stress/i,4]].find(x=>x[0].test(asked));reply=hit?AREAS()[hit[1]][1]:L("قسّمها لـ3 خطوات صغيرة وابدأ بأسهلها.","Split it into 3 small steps and start with the easiest.")},
+split:()=>{[L("افهم المطلوب: ","Understand: "),L("حل الجزء الأساسي: ","Do the main part: "),L("راجع: ","Review: ")].forEach(p=>S.tasks.push({title:p+asked,pri:1,due:"",done:false}));asked="";page="plan";filter="open"},
+goal:()=>S.goal=val("#goal")
+});
+const draw1=draw;
+draw=()=>{if(cur&&S.answers){S.won=S.won||{};for(const[id,,xp,d]of CH())if(d==day()&&S.won[id]!=day()){S.won[id]=day();S.xp+=xp}save()}
+draw1();if(cur)$('#nav [data-v="play"]').insertAdjacentHTML("beforebegin",btn("go",`<svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM9 4v16"/></svg><span>${L("المكتبة","Library")}</span>`,"library",page=="library"?"on":""))};
+draw();
